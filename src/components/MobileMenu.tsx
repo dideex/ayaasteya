@@ -4,6 +4,8 @@ import { site } from '../content'
 import styles from './MobileMenu.module.css'
 
 const FOCUSABLE = 'a[href], button:not([disabled])'
+/** Same breakpoint as MobileMenu.module.css / Header.module.css: above it the menu is hidden. */
+export const MOBILE_QUERY = '(max-width: 1023px)'
 
 export default function MobileMenu() {
   const [openAt, setOpenAt] = useState<string | null>(null)
@@ -32,6 +34,15 @@ export default function MobileMenu() {
       document.body.style.overflow = prev
       for (const el of inert) el.inert = false
     }
+  }, [open])
+
+  // Crossing the breakpoint hides the toggle and panel: close, or the page would stay inert and unscrollable.
+  useEffect(() => {
+    if (!open || typeof window.matchMedia !== 'function') return
+    const mql = window.matchMedia(MOBILE_QUERY)
+    const onChange = (e: MediaQueryListEvent) => { if (!e.matches) setOpenAt(null) }
+    mql.addEventListener('change', onChange)
+    return () => mql.removeEventListener('change', onChange)
   }, [open])
 
   const close = () => {
@@ -73,7 +84,10 @@ export default function MobileMenu() {
           <ul className={styles.list}>
             {site.navigation.map((n) => (
               <li key={n.id}>
-                <NavLink to={n.route} end className={styles.link}>{n.label}</NavLink>
+                <NavLink to={n.route} end className={styles.link}
+                  // a link to the current route does not change pathname, so close explicitly (focus back to the toggle);
+                  // other links close via the route change and the route focus handler takes focus
+                  onClick={() => (n.route === pathname ? close() : setOpenAt(null))}>{n.label}</NavLink>
               </li>
             ))}
           </ul>

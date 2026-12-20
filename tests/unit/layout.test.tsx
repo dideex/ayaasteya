@@ -1,6 +1,6 @@
-import { render, screen, within, fireEvent, cleanup } from '@testing-library/react'
+import { render, screen, within, fireEvent, cleanup, act } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import Header from '../../src/components/Header'
 import SkipLink from '../../src/components/SkipLink'
 import Footer from '../../src/components/Footer'
@@ -73,6 +73,39 @@ describe('MobileMenu', () => {
     const dialog = screen.getByRole('dialog')
     await userEvent.click(within(dialog).getByRole('link', { name: 'Контакты' }))
     expect(screen.queryByRole('dialog')).toBeNull()
+  })
+  it('closes on a link to the current route, focus back to the toggle', async () => {
+    wrap(<Header />, '/contacts')
+    await userEvent.click(screen.getByRole('button', { name: 'Открыть меню' }))
+    const dialog = screen.getByRole('dialog')
+    await userEvent.click(within(dialog).getByRole('link', { name: 'Контакты' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Открыть меню' })).toHaveFocus()
+    expect(document.body.style.overflow).toBe('')
+  })
+  it('closes when the viewport leaves the mobile breakpoint (no stale inert / overflow)', async () => {
+    let listener: ((e: { matches: boolean }) => void) | null = null
+    const mql = {
+      matches: true,
+      addEventListener: (_: string, fn: (e: { matches: boolean }) => void) => { listener = fn },
+      removeEventListener: vi.fn(),
+    }
+    vi.stubGlobal('matchMedia', vi.fn(() => mql))
+    try {
+      const { container } = wrap(<><Header /><main data-testid="m">x</main></>)
+      await userEvent.click(screen.getByRole('button', { name: 'Открыть меню' }))
+      expect(screen.getByRole('dialog')).toBeInTheDocument()
+      expect(window.matchMedia).toHaveBeenCalledWith('(max-width: 1023px)')
+      expect((container.querySelector('main') as HTMLElement).inert).toBe(true)
+      expect(document.body.style.overflow).toBe('hidden')
+      act(() => listener!({ matches: false }))
+      expect(screen.queryByRole('dialog')).toBeNull()
+      expect((container.querySelector('main') as HTMLElement).inert).toBe(false)
+      expect(document.body.style.overflow).toBe('')
+      expect(mql.removeEventListener).toHaveBeenCalled()
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })
 

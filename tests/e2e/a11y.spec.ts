@@ -86,6 +86,30 @@ test.describe('mobile menu @390', () => {
     await expect(page).toHaveURL(/\/contacts$/)
     await expect(page.locator('#mobile-menu')).toHaveCount(0)
   })
+
+  test('tapping the current-route link closes the menu', async ({ page }) => {
+    await page.goto('/contacts')
+    await settle(page)
+    const toggle = page.locator('button[aria-controls="mobile-menu"]')
+    await toggle.click()
+    await page.locator('#mobile-menu').getByRole('link', { name: site.microcopy.nav.contacts }).click()
+    await expect(page.locator('#mobile-menu')).toHaveCount(0)
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.locator('main')).toHaveJSProperty('inert', false)
+    expect(await page.evaluate(() => document.body.style.overflow)).toBe('')
+  })
+
+  test('open menu, resize past the breakpoint → menu closes, page usable', async ({ page }) => {
+    await page.goto('/about')
+    await settle(page)
+    await page.locator('button[aria-controls="mobile-menu"]').click()
+    await expect(page.locator('main')).toHaveJSProperty('inert', true)
+    await page.setViewportSize({ width: 1100, height: 900 })
+    await expect(page.locator('#mobile-menu')).toHaveCount(0)
+    await expect(page.locator('main')).toHaveJSProperty('inert', false)
+    await expect(page.locator('footer')).toHaveJSProperty('inert', false)
+    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden')
+  })
 })
 
 test.describe('touch targets @390', () => {
