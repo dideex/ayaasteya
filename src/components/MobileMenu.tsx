@@ -13,6 +13,7 @@ export default function MobileMenu() {
   const setOpen = (v: boolean) => setOpenAt(v ? pathname : null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
   const nav = site.microcopy.nav
 
   useEffect(() => {
@@ -20,7 +21,17 @@ export default function MobileMenu() {
     panelRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus()
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = prev }
+    // everything outside the menu (toggle + panel) is inert while it is open
+    const inert: HTMLElement[] = []
+    for (let node: HTMLElement | null = rootRef.current; node && node !== document.body; node = node.parentElement) {
+      for (const sib of Array.from(node.parentElement?.children ?? [])) {
+        if (sib !== node && sib instanceof HTMLElement && !sib.inert) { sib.inert = true; inert.push(sib) }
+      }
+    }
+    return () => {
+      document.body.style.overflow = prev
+      for (const el of inert) el.inert = false
+    }
   }, [open])
 
   const close = () => {
@@ -28,10 +39,12 @@ export default function MobileMenu() {
     toggleRef.current?.focus()
   }
 
+  // focus trap over the toggle (close button) and the panel links
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!open) return
     if (e.key === 'Escape') { e.preventDefault(); close(); return }
     if (e.key !== 'Tab') return
-    const items = Array.from(panelRef.current!.querySelectorAll<HTMLElement>(FOCUSABLE))
+    const items = Array.from(rootRef.current!.querySelectorAll<HTMLElement>(FOCUSABLE))
     const first = items[0]
     const last = items[items.length - 1]
     const active = document.activeElement
@@ -40,7 +53,7 @@ export default function MobileMenu() {
   }
 
   return (
-    <div className={styles.root}>
+    <div ref={rootRef} className={styles.root} onKeyDown={onKeyDown}>
       <button
         ref={toggleRef}
         type="button"
@@ -53,7 +66,9 @@ export default function MobileMenu() {
         <span className="visually-hidden">{open ? nav.menu_close : nav.menu_open}</span>
       </button>
       {open && (
-        <div id="mobile-menu" ref={panelRef} className={styles.panel} role="dialog" aria-modal="true" aria-label={site.siteName} onKeyDown={onKeyDown}>
+        // no aria-modal: modality comes from `inert` on the rest of the page, and the close toggle lives
+        // outside the panel — aria-modal would hide it from screen-reader browse mode
+        <div id="mobile-menu" ref={panelRef} className={styles.panel} role="dialog" aria-label={site.siteName}>
           <span className={styles.brand} aria-hidden="true">NOBLE FOX</span>
           <ul className={styles.list}>
             {site.navigation.map((n) => (

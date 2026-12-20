@@ -7,7 +7,7 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <Link to="/" className={styles.brand}>
-        <span className={styles.name}>NOBLE FOX</span>
+        <span className={styles.name}>NOBLE FOX</span>{' '}
         <span className={styles.author}>Ая Астея</span>
       </Link>
       <nav className={styles.nav} aria-label="Основная навигация">

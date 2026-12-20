@@ -54,12 +54,15 @@ describe('MobileMenu', () => {
     expect(screen.getByRole('button', { name: 'Закрыть меню' })).toHaveAttribute('aria-expanded', 'true')
     const dialog = screen.getByRole('dialog')
     expect(within(dialog).getAllByRole('link')).toHaveLength(8)
-    // focus trap: shift-tab from first wraps to last
-    const focusables = within(dialog).getAllByRole('link')
-    focusables[0].focus()
-    fireEvent.keyDown(focusables[0], { key: 'Tab', shiftKey: true })
-    expect(document.activeElement).not.toBe(focusables[0])
-    expect(dialog.contains(document.activeElement)).toBe(true)
+    // focus trap spans the toggle (close button) + panel links:
+    // shift-tab from the toggle wraps to the last link, tab from the last link wraps to the toggle
+    const links = within(dialog).getAllByRole('link')
+    const toggle = screen.getByRole('button', { name: 'Закрыть меню' })
+    toggle.focus()
+    fireEvent.keyDown(toggle, { key: 'Tab', shiftKey: true })
+    expect(document.activeElement).toBe(links[links.length - 1])
+    fireEvent.keyDown(links[links.length - 1], { key: 'Tab' })
+    expect(document.activeElement).toBe(toggle)
     fireEvent.keyDown(dialog, { key: 'Escape' })
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(screen.getByRole('button', { name: 'Открыть меню' })).toHaveFocus()
