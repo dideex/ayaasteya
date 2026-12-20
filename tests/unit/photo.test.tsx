@@ -1,0 +1,54 @@
+import { render } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import Photo from '../../src/components/Photo'
+import Cover from '../../src/components/Cover'
+import { getWorks } from '../../src/content'
+
+const sizes = '(max-width:767px) 90vw, 675px'
+
+describe('Photo', () => {
+  it('priority: no lazy, fetchpriority high', () => {
+    const { container } = render(<Photo slot="H01-P01" sizes={sizes} priority />)
+    const img = container.querySelector('img')!
+    expect(img).not.toHaveAttribute('loading', 'lazy')
+    expect(img).toHaveAttribute('fetchpriority', 'high')
+  })
+
+  it('non-priority: lazy and async', () => {
+    const img = render(<Photo slot="H01-P01" sizes={sizes} />).container.querySelector('img')!
+    expect(img).toHaveAttribute('loading', 'lazy')
+    expect(img).toHaveAttribute('decoding', 'async')
+  })
+
+  it('object-position from focal', () => {
+    const img = render(<Photo slot="C01-P01" sizes={sizes} />).container.querySelector('img')!
+    expect(img.style.objectPosition).toBe('50% 70%')
+  })
+
+  it('has avif/webp sources, dimensions and non-empty alt', () => {
+    const { container } = render(<Photo slot="H01-P01" sizes={sizes} />)
+    expect(container.querySelector('source[type="image/avif"]')).toBeInTheDocument()
+    expect(container.querySelector('source[type="image/webp"]')).toBeInTheDocument()
+    const img = container.querySelector('img')!
+    expect(img.getAttribute('alt')).toBeTruthy()
+    expect(img).toHaveAttribute('width')
+    expect(img).toHaveAttribute('height')
+    expect(img.getAttribute('src')).not.toMatch(/IMG_/)
+  })
+})
+
+describe('Cover', () => {
+  it('J04 placeholder: text, no img', () => {
+    const [w] = getWorks(['J04'])
+    const { container, getByText } = render(<Cover work={w} />)
+    expect(getByText('Обложка в подготовке')).toBeInTheDocument()
+    expect(getByText('NOBLE FOX')).toBeInTheDocument()
+    expect(container.querySelector('img')).toBeNull()
+  })
+
+  it('J01 renders real cover image', () => {
+    const [w] = getWorks(['J01'])
+    const img = render(<Cover work={w} />).container.querySelector('img')!
+    expect(img.getAttribute('alt')).toContain('Автопортрет')
+  })
+})

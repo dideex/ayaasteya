@@ -10,7 +10,7 @@
     "test": "vitest run",
     "lint": "eslint .",
     "content": "tsx scripts/build-content.ts",
-    "images": "echo 'image pipeline: added in a later task'",
+    "images": "node scripts/build-images.mjs",
     "fonts": "node scripts/build-fonts.mjs"
   },
   "dependencies": {
