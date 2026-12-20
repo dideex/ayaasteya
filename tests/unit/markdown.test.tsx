@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render } from '@testing-library/react'
 import { Markdown } from '../../src/lib/markdown'
 import { typograph } from '../../src/lib/typography'
-import { getPage } from '../../src/content'
+import { getPage, site } from '../../src/content'
 
 const NB = '\u00A0'
 const block = (p: string, id: string) => getPage(p).blocks.find((b) => b.id === id)!.body
@@ -54,5 +54,46 @@ describe('Markdown', () => {
   it('applies typograph to text nodes', () => {
     const { container } = render(<Markdown source={'Я в Москве'} />)
     expect(container.textContent).toBe(`Я в${NB}Москве`)
+  })
+})
+
+describe('Markdown real content', () => {
+  it('P10: ol with 11 li then p', () => {
+    const { container } = render(<Markdown source={block('psychology', 'P10')} />)
+    expect(container.querySelectorAll('ol > li')).toHaveLength(11)
+    expect(container.querySelectorAll('p')).toHaveLength(1)
+    expect(container.lastElementChild?.tagName).toBe('P')
+  })
+  it('H06: 4 h3', () => {
+    const { container } = render(<Markdown source={block('home', 'H06')} />)
+    expect(container.querySelectorAll('h3')).toHaveLength(4)
+  })
+  it('H07: blockquote', () => {
+    const { container } = render(<Markdown source={block('home', 'H07')} />)
+    expect(container.querySelectorAll('blockquote')).toHaveLength(1)
+  })
+  it('single newline becomes br (block and inline)', () => {
+    const w = site.works.find((x) => /[^\n]\n[^\n]/.test(x.authorIntro ?? ''))!
+    const a = render(<Markdown source={w.authorIntro!} />).container
+    expect(a.querySelectorAll('br').length).toBeGreaterThan(0)
+    const b = render(<Markdown inline source={'a\nb'} />).container
+    expect(b.querySelectorAll('br')).toHaveLength(1)
+  })
+  it('content scan: no raw markers', () => {
+    const sources: string[] = []
+    for (const p of site.pages)
+      for (const b of p.blocks) sources.push(b.body, ...(b.mobileBody ? [b.mobileBody] : []))
+    for (const w of site.works)
+      for (const v of [w.annotation, w.excerpt, w.authorIntro, w.contents]) if (v) sources.push(v)
+    expect(sources.length).toBeGreaterThan(50)
+    for (const src of sources) {
+      const { container, unmount } = render(<Markdown source={src} />)
+      expect(container.textContent).not.toContain('### ')
+      expect(container.textContent).not.toMatch(/^> /m)
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT)
+      for (let n = walker.nextNode(); n; n = walker.nextNode())
+        expect(n.textContent).not.toMatch(/^\d+\. /)
+      unmount()
+    }
   })
 })
