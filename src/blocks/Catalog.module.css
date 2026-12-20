@@ -11,3 +11,27 @@
 @media (max-width: 767px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.tools { grid-column: 1 / -1; margin-top: 40px; display: flex; flex-wrap: wrap; align-items: end; gap: 20px 24px; }
+.search { display: flex; flex-direction: column; gap: 6px; flex: 1 1 320px; max-width: 520px; }
+.label { font: 700 14px/1.4 var(--body-font); }
+.input {
+  min-height: 48px; padding: 0 16px; width: 100%;
+  font: 400 16px/1.4 var(--body-font); color: inherit;
+  background: transparent; border: 1px solid currentColor; border-radius: 0;
+}
+.input:focus-visible, .chip:focus-visible, .reset:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 44px; padding: 0 18px;
+  font: 400 15px/1 var(--body-font); color: inherit;
+  background: transparent; border: 1px solid currentColor; border-radius: 0; cursor: pointer;
+}
+.chip.active { background: var(--fg); color: var(--bg); font-weight: 700; }
+.count { font: 400 14px/1.4 var(--body-font); color: var(--muted); flex-basis: 100%; }
+.empty { grid-column: 1 / -1; margin-top: 48px; max-width: 735px; font: 400 18px/1.6 var(--body-font); }
+.reset {
+  margin-top: 20px; min-height: 44px; padding: 0 20px;
+  font: 700 15px/1 var(--body-font); color: inherit;
+  background: transparent; border: 1px solid currentColor; border-radius: 0; cursor: pointer;
+}
