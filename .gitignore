@@ -1,0 +1,8 @@
+# confidential handover package — never commit or push
+plan/
+graphify-out/
+node_modules/
+dist/
+public/img/
+.superpowers/
+.DS_Store
