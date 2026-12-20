@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && npm run content && npm run images && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node scripts/prerender.mjs",
+    "postbuild": "node scripts/check-dist.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint .",
