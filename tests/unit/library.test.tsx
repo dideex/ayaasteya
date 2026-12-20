@@ -20,6 +20,17 @@ describe('catalog', () => {
     expect(screen.getByText('Найдено: 11')).toHaveAttribute('aria-live', 'polite')
     expect(cards()).toHaveLength(11)
   })
+  it('flips aria-pressed on chip click', () => {
+    at('/library')
+    const all = screen.getByRole('button', { name: f.all })
+    const mags = screen.getByRole('button', { name: 'Журналы' })
+    fireEvent.click(mags)
+    expect(mags).toHaveAttribute('aria-pressed', 'true')
+    expect(all).toHaveAttribute('aria-pressed', 'false')
+    fireEvent.click(all)
+    expect(all).toHaveAttribute('aria-pressed', 'true')
+    expect(mags).toHaveAttribute('aria-pressed', 'false')
+  })
   it('filters on input and type, empty state resets', () => {
     at('/library')
     fireEvent.click(screen.getByRole('button', { name: 'Статьи' }))
@@ -43,7 +54,7 @@ describe('work page', () => {
     expect(screen.getByRole('heading', { name: 'Другие произведения' })).toBeTruthy()
     expect(screen.getByRole('link', { name: /К библиотеке/ })).toHaveAttribute('href', '/library')
     const crumb = screen.getByRole('navigation', { name: 'Навигационная цепочка' })
-    expect(within(crumb).getByRole('link', { name: 'Библиотека' })).toHaveAttribute('href', '/library')
+    expect(within(crumb).getByRole('link', { name: site.microcopy.nav.library })).toHaveAttribute('href', '/library')
     const rel = document.querySelector('[data-related]')!
     expect(rel.querySelector('a[href="/library/noble-fox-philosophy"]')).toBeTruthy()
     const text = document.body.textContent!

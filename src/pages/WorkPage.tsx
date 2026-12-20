@@ -21,7 +21,7 @@ export default function WorkPage({ slug }: { slug: string }) {
       <div className={s.inner}>
         <nav aria-label="Навигационная цепочка" className={s.crumbs}>
           <ol>
-            <li><Link to="/library">Библиотека</Link></li>
+            <li><Link to="/library">{site.microcopy.nav.library}</Link></li>
             <li aria-current="page">{typograph(work.title)}</li>
           </ol>
         </nav>
@@ -31,7 +31,7 @@ export default function WorkPage({ slug }: { slug: string }) {
             <h1 className={s.h1}>{typograph(work.title)}</h1>
             {work.subtitle && <p className={s.subtitle}>{typograph(work.subtitle)}</p>}
             <p className={s.authorship}>{work.authorship}</p>
-            <p className={s.meta}>{work.type} · {work.collection}</p>
+            <p className={s.meta}>{[work.type, work.collection].filter(Boolean).join(' · ')}</p>
           </div>
         </header>
         <div className={s.text}>
