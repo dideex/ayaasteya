@@ -1,0 +1,10 @@
+.title { order: 1; grid-column: 1 / -1; }
+.media { order: 2; grid-column: 1 / -1; display: grid; gap: 24px; margin-top: 32px; }
+.text { order: 3; grid-column: 1 / -1; margin-top: 32px; }
+@media (min-width: 768px) {
+  .media { grid-template-columns: 1fr 0.84fr; align-items: end; }
+  .text { grid-column: 1 / span 8; }
+}
+@media (max-width: 767px) {
+  .second { width: 78%; margin-left: auto; }
+}

@@ -1,0 +1,14 @@
+.rule { margin-bottom: 20px; }
+.subtitle { margin-top: 0; margin-bottom: 20px; }
+@media (min-width: 768px) {
+  .text { margin-top: 32px; }
+}
+.media { position: relative; padding-bottom: 4%; }
+.main { width: 85%; }
+.small { position: absolute; right: 0; bottom: 0; width: 38%; }
+
+@media (max-width: 767px) {
+  .rule { display: none; }
+  .main { width: 72%; }
+  .small { width: 36%; }
+}
