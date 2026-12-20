@@ -8,7 +8,8 @@ import sharp from 'sharp'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const assets = join(root, 'plan/assets')
 const out = join(root, 'public/img')
-const WIDTHS = [400, 800, 1200]
+// 600w: mobile LCP photos (~330 CSS px at DPR 1.75) otherwise pull the 800w file
+const WIDTHS = [400, 600, 800, 1200]
 
 const register = JSON.parse(readFileSync(join(root, 'plan/photo_register.json'), 'utf8'))
 const alt = JSON.parse(readFileSync(join(root, 'scripts/alt.ru.json'), 'utf8'))
