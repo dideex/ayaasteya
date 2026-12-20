@@ -17,7 +17,8 @@ function htmlFiles(dir: string): string[] {
 
 describe('slow: prerender', () => {
   beforeAll(() => {
-    execSync('npm run build', { stdio: 'pipe', timeout: 170_000 })
+    // vitest sets NODE_ENV=test; a nested build must be a production build (else dev JSX leaks absolute paths)
+    execSync('npm run build', { stdio: 'pipe', timeout: 170_000, env: { ...process.env, NODE_ENV: 'production' } })
   }, 180_000)
 
   it('writes 20 html files', () => {

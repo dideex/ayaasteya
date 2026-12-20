@@ -95,3 +95,52 @@ describe('checkDist vendor exemption', () => {
     expect(checkDist(dir)).toHaveLength(1)
   })
 })
+
+describe('checkDist hardening', () => {
+  it('tel: flagged', () => {
+    clean()
+    put('index.html', page('<a href="tel:+1">t</a>'))
+    expect(checkDist(dir)).toHaveLength(1)
+  })
+  it('form role=search with action flagged', () => {
+    clean()
+    put('index.html', page('<form role="search" action="/s"></form>'))
+    expect(checkDist(dir)).toHaveLength(1)
+  })
+  it('reversed meta attribute order accepted', () => {
+    clean()
+    put('index.html', page('<p>ok</p>', '<meta content="noindex,nofollow" name="robots">'))
+    expect(checkDist(dir)).toEqual([])
+  })
+  it('*.map flagged', () => {
+    clean()
+    put('assets/a.js.map', '{}')
+    expect(checkDist(dir)).toHaveLength(1)
+  })
+  it('sourceMappingURL flagged in js and css', () => {
+    clean()
+    put('assets/a.js', 'x\n//# sourceMappingURL=a.js.map')
+    put('assets/a.css', 'a{}\n/*# sourceMappingURL=a.css.map */')
+    expect(checkDist(dir)).toHaveLength(2)
+  })
+  it('absolute local paths flagged', () => {
+    clean()
+    put('assets/a.js', 'f="/Users/someone/proj/src/A.tsx"')
+    put('assets/b.js', 'f="/home/u/x"')
+    put('assets/c.svg', '<svg><!-- plan/assets/x --></svg>')
+    expect(checkDist(dir)).toHaveLength(3)
+  })
+  it('forbidden names in file paths flagged', () => {
+    clean()
+    put('img/IMG_1234.webp', 'bin')
+    put('img/libfile_9.png', 'bin')
+    expect(checkDist(dir)).toHaveLength(2)
+  })
+  it('external url() in css flagged, relative ok', () => {
+    clean()
+    put('assets/a.css', 'a{background:url(/img/x.png)}')
+    expect(checkDist(dir)).toEqual([])
+    put('assets/a.css', 'a{background:url("https://e.com/x.png")}')
+    expect(checkDist(dir)).toHaveLength(1)
+  })
+})

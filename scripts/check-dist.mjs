@@ -7,10 +7,12 @@ const FORBIDDEN = [
   'chatgpt.com', 'libfile_', 'source_id', '_internal', 'IMG_',
   'legacy_id_map', 'release_policy', 'author_review', 'body_markdown',
   'WEBSITE_DEVELOPER_COPY',
+  // absolute local paths / source layout leaks
+  '/Users/', '/home/', 'C:\\', 'plan/',
 ]
 // react-dom legitimately contains `_internalRoot`; only that exact token is exempt.
 const PATTERNS = FORBIDDEN.map((s) => [s, s === '_internal' ? /_internal(?!Root\b)/ : null])
-const TEXT_EXT = new Set(['.html', '.js', '.css', '.json', '.txt', '.xml', '.webmanifest'])
+const TEXT_EXT = new Set(['.html', '.js', '.css', '.json', '.txt', '.xml', '.webmanifest', '.svg', '.mjs'])
 
 function walk(dir) {
   const out = []
@@ -28,6 +30,10 @@ export function checkDist(dir) {
   for (const file of walk(dir)) {
     const rel = relative(dir, file)
     const ext = extname(file).toLowerCase()
+    if (ext === '.map') v.push(`${rel}: source map is not allowed`)
+    for (const [s, re] of PATTERNS) {
+      if (re ? re.test(rel) : rel.includes(s)) v.push(`${rel}: forbidden string "${s}" in file path`)
+    }
     if (ext === '.ttf') v.push(`${rel}: .ttf font is not allowed`)
     if (rel.includes('WEBSITE_DEVELOPER_COPY')) v.push(`${rel}: source copy file must not be in dist`)
     if (!TEXT_EXT.has(ext)) continue
@@ -35,6 +41,10 @@ export function checkDist(dir) {
     for (const [s, re] of PATTERNS) {
       if (re ? re.test(text) : text.includes(s)) v.push(`${rel}: forbidden string "${s}"`)
     }
+    if ((ext === '.js' || ext === '.css' || ext === '.mjs') && /sourceMappingURL/.test(text))
+      v.push(`${rel}: sourceMappingURL reference`)
+    if (ext === '.css' && /url\(\s*["']?(?:https?:)?\/\//i.test(text))
+      v.push(`${rel}: external url() in CSS`)
     if (ext !== '.html') continue
     if (!/<meta\s+name=["']robots["']\s+content=["']noindex,\s*nofollow["']\s*\/?>/i.test(text)
       && !/<meta\s+content=["']noindex,\s*nofollow["']\s+name=["']robots["']\s*\/?>/i.test(text))
