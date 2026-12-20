@@ -99,10 +99,14 @@ describe('HeroWall', () => {
 })
 
 describe('priority', () => {
-  it('only one priority image across all blocks', () => {
+  it('one priority image per page, only in the page-opening H1 block (its main photo)', () => {
     const { container } = wrap(<>{blocks.map((b) => { const C = resolveBlock(b); return <C key={b.id} block={b} /> })}</>)
-    expect(container.querySelectorAll('img[fetchpriority="high"]')).toHaveLength(1)
-    expect(container.querySelector('img[fetchpriority="high"]')?.getAttribute('src')).toMatch(/H01-P01/)
+    const high = Array.from(container.querySelectorAll('img[fetchpriority="high"]'))
+    const h1Blocks = blocks.filter((b) => b.heading === 'H1')
+    expect(h1Blocks).toHaveLength(8)
+    expect(high).toHaveLength(h1Blocks.length)
+    expect(high.map((img) => img.closest('section')?.id)).toEqual(h1Blocks.map((b) => b.id))
+    expect(high.map((img) => img.getAttribute('src'))).toEqual(h1Blocks.map((b) => expect.stringContaining(`${b.photos[0]}-`)))
   })
 })
 
