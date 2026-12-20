@@ -4,9 +4,11 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 // @ts-expect-error plain .mjs script
-import { checkDist } from '../../scripts/check-dist.mjs'
+import { checkDist, expectedRoutes, siteSlugs } from '../../scripts/check-dist.mjs'
 
-const HEAD = '<meta name="robots" content="noindex,nofollow">'
+const ROBOTS = '<meta name="robots" content="noindex,nofollow">'
+const DESC = '<meta name="description" content="Описание">'
+const HEAD = ROBOTS + DESC
 const page = (body = '<p>ok</p>', head = HEAD) =>
   `<!doctype html><html lang="ru"><head>${head}</head><body>${body}</body></html>`
 
@@ -49,7 +51,7 @@ describe('checkDist', () => {
   })
   it('missing noindex → 1', () => {
     clean()
-    put('index.html', page('<p>ok</p>', ''))
+    put('index.html', page('<p>ok</p>', DESC))
     expect(checkDist(dir)).toHaveLength(1)
   })
   it('canonical flagged', () => {
@@ -109,7 +111,7 @@ describe('checkDist hardening', () => {
   })
   it('reversed meta attribute order accepted', () => {
     clean()
-    put('index.html', page('<p>ok</p>', '<meta content="noindex,nofollow" name="robots">'))
+    put('index.html', page('<p>ok</p>', '<meta content="noindex,nofollow" name="robots">' + DESC))
     expect(checkDist(dir)).toEqual([])
   })
   it('*.map flagged', () => {
@@ -142,5 +144,52 @@ describe('checkDist hardening', () => {
     expect(checkDist(dir)).toEqual([])
     put('assets/a.css', 'a{background:url("https://e.com/x.png")}')
     expect(checkDist(dir)).toHaveLength(1)
+  })
+})
+
+describe('checkDist dev runtime guard', () => {
+  it('jsxDEV and react-jsx-dev-runtime flagged', () => {
+    clean()
+    put('assets/a.js', 'e.jsxDEV("div",{})')
+    put('assets/b.js', 'import "react/jsx-dev-runtime";var k="react-jsx-dev-runtime"')
+    expect(checkDist(dir)).toHaveLength(2)
+  })
+})
+
+describe('checkDist meta description', () => {
+  it('missing description flagged', () => {
+    clean()
+    put('index.html', page('<p>ok</p>', ROBOTS))
+    expect(checkDist(dir)).toEqual(['index.html: expected exactly one <meta name="description">, found 0'])
+  })
+  it('duplicate description flagged', () => {
+    clean()
+    put('index.html', page('<p>ok</p>', HEAD + DESC))
+    expect(checkDist(dir)).toHaveLength(1)
+  })
+  it('empty description flagged', () => {
+    clean()
+    put('index.html', page('<p>ok</p>', ROBOTS + '<meta name="description" content=" ">'))
+    expect(checkDist(dir)).toEqual(['index.html: empty meta description'])
+  })
+  it('unreplaced placeholders flagged', () => {
+    clean()
+    put('index.html', page('<p>ok</p>', ROBOTS + '<meta name="description" content="__DESCRIPTION__"><title>__TITLE__</title>'))
+    expect(checkDist(dir)).toHaveLength(2)
+  })
+})
+
+describe('checkDist route files', () => {
+  it('expectedRoutes lists 20 files for the 11 visible works', () => {
+    const routes = expectedRoutes(siteSlugs(join(process.cwd(), 'src/content/site.json')))
+    expect(routes).toHaveLength(20)
+    expect(routes).toContain('404.html')
+    expect(routes).toContain('library/autoportrait/index.html')
+  })
+  it('missing route file flagged', () => {
+    clean()
+    put('404.html', page())
+    const v = checkDist(dir, { routes: ['index.html', '404.html', 'about/index.html'] })
+    expect(v).toEqual(['about/index.html: expected route file is missing'])
   })
 })

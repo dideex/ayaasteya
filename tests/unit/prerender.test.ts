@@ -3,7 +3,7 @@ import { execSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { visibleWorks } from '../../src/content'
+import { getPage, visibleWorks } from '../../src/content'
 
 const dist = join(process.cwd(), 'dist')
 const pages = ['about', 'philosophy', 'psychology', 'library', 'meeting', 'studio', 'contacts']
@@ -38,7 +38,10 @@ describe('slow: prerender', () => {
     const html = readFileSync(join(dist, 'psychology/index.html'), 'utf8')
     expect(html).toMatch(/<h1[^>]*>[^<]*Психология/)
     expect(html).toContain('id="P12"')
-    expect(html).toMatch(/<meta name="description" content="[^"]+"/)
+    const desc = [...html.matchAll(/<meta name="description" content="([^"]*)"/g)].map((m) => m[1])
+    expect(desc).toHaveLength(1)
+    expect(desc[0]).not.toBe('__DESCRIPTION__')
+    expect(desc[0]).toBe(getPage('psychology').seo.description.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'))
   })
 
   it('404 page', () => {

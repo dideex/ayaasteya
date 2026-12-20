@@ -9,6 +9,8 @@ const FORBIDDEN = [
   'WEBSITE_DEVELOPER_COPY',
   // absolute local paths / source layout leaks
   '/Users/', '/home/', 'C:\\', 'plan/',
+  // development React runtime (a build that inherited NODE_ENV≠production)
+  'jsxDEV', 'react-jsx-dev-runtime',
 ]
 // react-dom legitimately contains `_internalRoot`; only that exact token is exempt.
 const PATTERNS = FORBIDDEN.map((s) => [s, s === '_internal' ? /_internal(?!Root\b)/ : null])
@@ -24,7 +26,22 @@ function walk(dir) {
   return out
 }
 
-export function checkDist(dir) {
+/** The 20 prerendered route files: home, 7 pages, one per visible library work, 404. */
+export const PAGE_DIRS = ['about', 'philosophy', 'psychology', 'library', 'meeting', 'studio', 'contacts']
+export function expectedRoutes(slugs) {
+  return ['index.html', ...PAGE_DIRS.map((p) => `${p}/index.html`), ...slugs.map((s) => `library/${s}/index.html`), '404.html']
+}
+/** Slugs of works visible in this release (same filter as src/content: card_visible_in_preview + ru, done at content build). */
+export function siteSlugs(siteJsonPath) {
+  const site = JSON.parse(readFileSync(siteJsonPath, 'utf8'))
+  return site.works.map((w) => w.slug)
+}
+
+/**
+ * @param {string} dir dist directory
+ * @param {{ routes?: string[] }} [opts] routes: relative html files that must exist
+ */
+export function checkDist(dir, opts = {}) {
   const v = []
   if (!existsSync(dir)) return [`${dir}: directory not found`]
   for (const file of walk(dir)) {
@@ -49,6 +66,10 @@ export function checkDist(dir) {
     if (!/<meta\s+name=["']robots["']\s+content=["']noindex,\s*nofollow["']\s*\/?>/i.test(text)
       && !/<meta\s+content=["']noindex,\s*nofollow["']\s+name=["']robots["']\s*\/?>/i.test(text))
       v.push(`${rel}: missing <meta name="robots" content="noindex,nofollow">`)
+    const descs = [...text.matchAll(/<meta\b[^>]*\bname=["']description["'][^>]*>/gi)].map((m) => m[0])
+    if (descs.length !== 1) v.push(`${rel}: expected exactly one <meta name="description">, found ${descs.length}`)
+    else if (!/\bcontent=["']\s*[^"'\s][^"']*["']/i.test(descs[0])) v.push(`${rel}: empty meta description`)
+    for (const ph of ['__DESCRIPTION__', '__TITLE__']) if (text.includes(ph)) v.push(`${rel}: unreplaced placeholder ${ph}`)
     if (/rel=["']canonical["']/i.test(text)) v.push(`${rel}: rel="canonical" is not allowed`)
     if (/mailto:/i.test(text)) v.push(`${rel}: mailto: link`)
     if (/\btel:/i.test(text)) v.push(`${rel}: tel: link`)
@@ -58,6 +79,7 @@ export function checkDist(dir) {
     }
     if (/\b(?:href|src)=["'](?:https?:)?\/\//i.test(text)) v.push(`${rel}: external href/src`)
   }
+  for (const r of opts.routes ?? []) if (!existsSync(join(dir, r))) v.push(`${r}: expected route file is missing`)
   const robots = join(dir, 'robots.txt')
   if (!existsSync(robots) || !/^Disallow:\s*\/\s*$/m.test(readFileSync(robots, 'utf8')))
     v.push('robots.txt: missing "Disallow: /"')
@@ -66,7 +88,8 @@ export function checkDist(dir) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const dir = resolve(process.argv[2] ?? 'dist')
-  const violations = checkDist(dir)
+  const siteJson = fileURLToPath(new URL('../src/content/site.json', import.meta.url))
+  const violations = checkDist(dir, { routes: expectedRoutes(siteSlugs(siteJson)) })
   if (violations.length) {
     console.error(`check-dist: ${violations.length} violation(s):`)
     for (const x of violations) console.error(' - ' + x)
