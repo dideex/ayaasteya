@@ -2,7 +2,7 @@
 .top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
 .signature { font: 400 32px/1.1 var(--display-font); }
 .line { margin-top: 8px; font: 400 16px/1.5 var(--body-font); }
-.links ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, auto); column-gap: 48px; }
+.links ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, auto); column-gap: 48px; }
 .link { display: inline-flex; align-items: center; min-height: 44px; font: 400 16px/1.3 var(--body-font); color: var(--paper); text-decoration: none; }
 a.link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .disabled { opacity: .75; }

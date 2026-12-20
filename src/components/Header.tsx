@@ -6,9 +6,9 @@ import styles from './Header.module.css'
 export default function Header() {
   return (
     <header className={styles.header}>
-      <Link to="/" className={styles.brand} aria-label={site.siteName}>
-        <span className={styles.name} aria-hidden="true">NOBLE FOX</span>
-        <span className={styles.author} aria-hidden="true">Ая Астея</span>
+      <Link to="/" className={styles.brand}>
+        <span className={styles.name}>NOBLE FOX</span>
+        <span className={styles.author}>Ая Астея</span>
       </Link>
       <nav className={styles.nav} aria-label="Основная навигация">
         <ul>

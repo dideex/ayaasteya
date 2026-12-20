@@ -8,14 +8,11 @@
   display: grid; place-items: center;
   color: var(--graphite);
 }
-.bars, .bars::before {
-  display: block; width: 24px; height: 2px; background: currentColor; content: '';
-}
-.bars { position: relative; box-shadow: 0 8px 0 currentColor; transform: translateY(-4px); }
-.bars::before { position: absolute; top: 16px; }
+.bars { position: relative; display: block; width: 24px; height: 2px; background: currentColor; box-shadow: 0 -7px 0 currentColor, 0 7px 0 currentColor; }
+.bars::before { content: none; }
 .toggle[aria-expanded='true'] { color: var(--paper); }
 .toggle[aria-expanded='true'] .bars { box-shadow: none; transform: rotate(45deg); }
-.toggle[aria-expanded='true'] .bars::before { top: 0; transform: rotate(-90deg); }
+.toggle[aria-expanded='true'] .bars::before { content: ''; position: absolute; inset: 0; background: currentColor; transform: rotate(-90deg); }
 .panel {
   position: fixed; inset: 0; z-index: 50;
   background: var(--ink); color: var(--paper);

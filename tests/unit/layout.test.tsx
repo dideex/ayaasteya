@@ -31,7 +31,7 @@ describe('Header', () => {
   })
   it('brand links home', () => {
     wrap(<Header />, '/about')
-    expect(screen.getByRole('link', { name: site.siteName })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: /NOBLE FOX\s*Ая Астея/ })).toHaveAttribute('href', '/')
   })
 })
 
@@ -83,6 +83,14 @@ describe('Footer', () => {
     expect(screen.queryByRole('link', { name: 'NOBLE FOXX' })).toBeNull()
     expect(screen.getByText('Конфиденциальность')).toHaveAttribute('aria-disabled', 'true')
     expect(container.innerHTML).not.toMatch(/mailto:|http/)
+  })
+})
+
+describe('Footer nav', () => {
+  it('has 8 page links', () => {
+    wrap(<Footer />)
+    const nav = screen.getByRole('navigation', { name: /подвале/i })
+    expect(within(nav).getAllByRole('link').map((l) => l.textContent)).toEqual(site.navigation.map((n) => n.label))
   })
 })
 
