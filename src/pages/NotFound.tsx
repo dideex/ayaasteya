@@ -1,10 +1,13 @@
+import { useContext } from 'react'
 import { site } from '../content'
 import ActionLink from '../components/ActionLink'
-import Seo from '../components/Seo'
+import Seo, { SeoContext } from '../components/Seo'
 import styles from './NotFound.module.css'
 
 export default function NotFound() {
   const m = site.microcopy.error404
+  const collector = useContext(SeoContext)
+  if (collector) Object.assign(collector, { notFound: true })
   return (
     <section className={styles.notFound}>
       <Seo title={`${m.h1} | ${site.siteName}`} description={m.body} />

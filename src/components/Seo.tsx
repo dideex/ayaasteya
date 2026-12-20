@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, type ReactNode } from 'react'
 
-export interface SeoCollector { title?: string; description?: string }
+export interface SeoCollector { title?: string; description?: string; notFound?: boolean }
 
 export const SeoContext = createContext<SeoCollector | null>(null)
 

@@ -1,0 +1,54 @@
+// @vitest-environment node
+import { execSync } from 'node:child_process'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { beforeAll, describe, expect, it } from 'vitest'
+import { visibleWorks } from '../../src/content'
+
+const dist = join(process.cwd(), 'dist')
+const pages = ['about', 'philosophy', 'psychology', 'library', 'meeting', 'studio', 'contacts']
+
+function htmlFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((n) => {
+    const p = join(dir, n)
+    return statSync(p).isDirectory() ? htmlFiles(p) : p.endsWith('.html') ? [p] : []
+  })
+}
+
+describe('slow: prerender', () => {
+  beforeAll(() => {
+    execSync('npm run build', { stdio: 'pipe', timeout: 170_000 })
+  }, 180_000)
+
+  it('writes 20 html files', () => {
+    expect(visibleWorks).toHaveLength(11)
+    const expected = [
+      'index.html',
+      '404.html',
+      ...pages.map((p) => `${p}/index.html`),
+      ...visibleWorks.map((w) => `library/${w.slug}/index.html`),
+    ]
+    for (const f of expected) expect(existsSync(join(dist, f)), f).toBe(true)
+    expect(htmlFiles(dist)).toHaveLength(20)
+    expect(existsSync(join(dist, 'server'))).toBe(false)
+  })
+
+  it('psychology page has h1 and anchor', () => {
+    const html = readFileSync(join(dist, 'psychology/index.html'), 'utf8')
+    expect(html).toMatch(/<h1[^>]*>[^<]*Психология/)
+    expect(html).toContain('id="P12"')
+    expect(html).toMatch(/<meta name="description" content="[^"]+"/)
+  })
+
+  it('404 page', () => {
+    expect(readFileSync(join(dist, '404.html'), 'utf8')).toContain('Страница не найдена')
+  })
+
+  it('no canonical, robots noindex everywhere', () => {
+    for (const f of htmlFiles(dist)) {
+      const html = readFileSync(f, 'utf8')
+      expect(html, f).not.toContain('rel="canonical"')
+      expect(html, f).toContain('noindex')
+    }
+  })
+})
