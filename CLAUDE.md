@@ -44,8 +44,13 @@ Composition kinds (from `block_layout.json`): `hero`, `portrait`, `essay`, `phot
 - Targets: LCP ≤2.5s, INP ≤200ms, CLS ≤0.1.
 
 ## Commands
-- `npm run dev` · `npm run build` · `npm run preview` · `npm run lint` · `npm test`
-- `npm run content` — regenerate filtered public content from `plan/` JSON.
+- `npm run dev` — Vite dev server · `npm run preview` — vite preview · `npm run serve:dist` — static server for `dist/` on 127.0.0.1:4173 (correct deep links + 404)
+- `npm run build` — `tsc --noEmit` → `content` → `images` → client + SSR build → `scripts/prerender.mjs`; then `postbuild` runs the leak guard `scripts/check-dist.mjs`
+- `npm test` — vitest unit · `npm run test:e2e` — Playwright (builds, serves `dist/`; `E2E_SKIP_BUILD=1`, `E2E_WEBKIT=1`) · `npm run lint`
+- `npm run content` — regenerate filtered public content (`src/content/`) from `plan/` JSON
+- `npm run images` — AVIF/WebP/JPEG variants from `plan/assets/` into `public/img/` (alt texts: `scripts/alt.ru.json`)
+- `npm run fonts` — WOFF2 from `plan/fonts/` into `public/fonts/`
+- Handover docs: [README.md](README.md), [docs/QA.md](docs/QA.md) (coverage table, open questions)
 
 ## Plan
 Implementation plan: [docs/PLAN.md](docs/PLAN.md).
