@@ -14,6 +14,8 @@ export default function PortraitDiptych({ block }: BlockProps) {
   const dims = small ? (images as Record<string, { w: number; h: number }>)[small] : undefined
   const smallContain = !!dims && dims.w > dims.h
   const left = PHOTO_LEFT.has(block.id)
+  // the page-opening diptych (H1) carries the LCP photo: load it eagerly with high priority
+  const first = block.heading === 'H1'
   return (
     <Section block={block}>
       <Split
@@ -23,7 +25,7 @@ export default function PortraitDiptych({ block }: BlockProps) {
         mediaClassName={s.media}
         textClassName={s.text}
         media={<>
-          {main && <Frame slot={main} ratio="3 / 4" className={s.main}
+          {main && <Frame slot={main} ratio="3 / 4" className={s.main} priority={first}
             sizes="(max-width: 767px) 72vw, (max-width: 1023px) 45vw, 600px" />}
           {small && <Frame slot={small} ratio="3 / 4" framed className={smallContain ? `${s.small} ${s.contain}` : s.small}
             sizes="(max-width: 767px) 40vw, (max-width: 1023px) 20vw, 240px" />}

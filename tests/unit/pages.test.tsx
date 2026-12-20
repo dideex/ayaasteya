@@ -21,6 +21,15 @@ describe('pages', () => {
       await waitFor(() => expect(document.title).toBe(page.seo.title))
     })
   }
+  for (const page of site.pages) {
+    it(`${page.route}: first section image is the single priority (LCP) image`, () => {
+      at(page.route)
+      const first = document.querySelector('main section img')!
+      expect(first).not.toHaveAttribute('loading', 'lazy')
+      expect(first).toHaveAttribute('fetchpriority', 'high')
+      expect(document.querySelectorAll('img[fetchpriority="high"]')).toHaveLength(1)
+    })
+  }
   it('renders 404', async () => {
     at('/nope')
     const m = site.microcopy.error404

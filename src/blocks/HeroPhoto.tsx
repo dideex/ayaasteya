@@ -13,7 +13,7 @@ export default function HeroPhoto({ block }: BlockProps) {
         narrow
         head={<><Rule className={s.rule} /><Heading block={block} /></>}
         text={<><Subtitle block={block} className={s.subtitle} /><Body block={block} /><Actions block={block} /></>}
-        media={photo && <Frame slot={photo}
+        media={photo && <Frame slot={photo} priority={block.heading === 'H1'}
           sizes="(max-width: 767px) calc(100vw - 46px), (max-width: 1023px) 45vw, 500px" />}
       />
     </Section>

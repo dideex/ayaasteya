@@ -13,7 +13,7 @@ export default function ContactHero({ block }: BlockProps) {
         head={<Heading block={block} />}
         text={<><Body block={block} className={s.body} /><Actions block={block} /></>}
         mediaClassName={s.media}
-        media={photo && <Frame slot={photo} ratio="10 / 7"
+        media={photo && <Frame slot={photo} ratio="10 / 7" priority={block.heading === 'H1'}
           sizes="(max-width: 767px) calc(100vw - 46px), (max-width: 1023px) 45vw, 650px" />}
       />
     </Section>

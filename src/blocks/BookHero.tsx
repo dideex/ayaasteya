@@ -20,7 +20,7 @@ export default function BookHero({ block }: BlockProps) {
         text={<><Body block={block} className={s.body} /><Actions block={block} /></>}
         mediaClassName={s.media}
         media={<>
-          {shelf && <Frame slot={shelf} className={s.shelf} ratio="6 / 5"
+          {shelf && <Frame slot={shelf} className={s.shelf} ratio="6 / 5" priority={block.heading === 'H1'}
             sizes="(max-width: 767px) 75vw, (max-width: 1023px) 40vw, 500px" />}
           <div className={s.fan}>
             {covers.map((w) => (

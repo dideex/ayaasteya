@@ -44,6 +44,29 @@ describe('slow: prerender', () => {
     expect(desc[0]).toBe(getPage('psychology').seo.description.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'))
   })
 
+  it('one priority (LCP) image per page: first hero image is eager, at most one fetchpriority=high', () => {
+    const routes = ['index.html', ...pages.map((p) => `${p}/index.html`)]
+    for (const f of routes) {
+      const html = readFileSync(join(dist, f), 'utf8')
+      const firstImg = html.slice(html.indexOf('<section')).match(/<img\b[^>]*>/)?.[0]
+      expect(firstImg, f).toBeTruthy()
+      expect(firstImg, f).not.toMatch(/loading="lazy"/)
+      expect(firstImg, f).toMatch(/fetchpriority="high"/i)
+      expect(html.match(/fetchpriority="high"/gi) ?? [], f).toHaveLength(1)
+    }
+    for (const w of visibleWorks) {
+      const html = readFileSync(join(dist, `library/${w.slug}/index.html`), 'utf8')
+      const high = html.match(/fetchpriority="high"/gi) ?? []
+      expect(high.length, w.slug).toBe(w.cover ? 1 : 0)
+      if (w.cover) {
+        // the header cover is the first image on the page and the LCP candidate
+        const firstImg = html.slice(html.indexOf('<main')).match(/<img\b[^>]*>/)?.[0] ?? ''
+        expect(firstImg, w.slug).toMatch(/fetchpriority="high"/i)
+        expect(firstImg, w.slug).not.toMatch(/loading="lazy"/)
+      }
+    }
+  })
+
   it('404 page', () => {
     expect(readFileSync(join(dist, '404.html'), 'utf8')).toContain('Страница не найдена')
   })

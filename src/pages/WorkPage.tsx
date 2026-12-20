@@ -26,7 +26,7 @@ export default function WorkPage({ slug }: { slug: string }) {
           </ol>
         </nav>
         <header className={work.cover ? s.header : `${s.header} ${s.noCover}`}>
-          {work.cover && <div className={s.cover}><Cover work={work} sizes="(min-width: 768px) 360px, 80vw" /></div>}
+          {work.cover && <div className={s.cover}><Cover work={work} priority sizes="(min-width: 768px) 360px, 80vw" /></div>}
           <div className={s.head}>
             <h1 className={s.h1}>{typograph(work.title)}</h1>
             {work.subtitle && <p className={s.subtitle}>{typograph(work.subtitle)}</p>}

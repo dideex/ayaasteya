@@ -43,7 +43,17 @@ describe('Cover', () => {
     const { container, getByText } = render(<Cover work={w} />)
     expect(getByText('Обложка в подготовке')).toBeInTheDocument()
     expect(getByText('NOBLE FOX')).toBeInTheDocument()
-    expect(container.querySelector('img')).toBeNull()
+    expect(container.querySelector('img')).toBeNull()    // decorative: the adjacent title already names the work
+    expect(container.querySelector('[data-plate]')).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('priority cover is eager with fetchpriority=high; default is lazy', () => {
+    const [w] = getWorks(['J01'])
+    const eager = render(<Cover work={w} priority />).container.querySelector('img')!
+    expect(eager).not.toHaveAttribute('loading')
+    expect(eager).toHaveAttribute('fetchpriority', 'high')
+    const lazy = render(<Cover work={w} />).container.querySelector('img')!
+    expect(lazy).toHaveAttribute('loading', 'lazy')
   })
 
   it('J01 renders real cover image', () => {
