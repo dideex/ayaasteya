@@ -93,3 +93,16 @@ test('every real route answers 200 directly (no SPA fallback)', async ({ request
   expect(nope.status()).toBe(404)
   expect(await nope.text()).toContain(site.microcopy.error404.h1)
 })
+
+for (const suffix of ['/', '/index.html']) {
+  test(`/about${suffix} hydrates as /about without console errors`, async ({ page }) => {
+    const problems = watchConsole(page)
+    const res = await page.goto(`/about${suffix}`)
+    expect(res!.status()).toBe(200)
+    await settle(page)
+    await expect(page).toHaveURL(/\/about$/)
+    await expect(page.locator('h1')).toHaveText(site.pages.find((p) => p.route === '/about')!.h1)
+    await expect(page.locator('#A01')).toBeVisible()
+    expect(problems, problems.join('\n')).toEqual([])
+  })
+}

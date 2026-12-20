@@ -5,12 +5,12 @@ import App from './App'
 import './styles/fonts.css'
 import './styles/tokens.css'
 import './styles/base.css'
+import { normalizePath } from './lib/normalizePath'
 
-// Static hosts serve /x/index.html at /x/; prerender used /x, so normalise before hydrating.
+// Static hosts serve /x/index.html at /x/ (and at /x/index.html); prerender used /x, so normalise before hydrating.
 const { pathname, search, hash } = window.location
-if (pathname.length > 1 && pathname.endsWith('/')) {
-  window.history.replaceState(null, '', pathname.replace(/\/+$/, '') + search + hash)
-}
+const normalized = normalizePath(pathname)
+if (normalized !== pathname) window.history.replaceState(null, '', normalized + search + hash)
 
 hydrateRoot(
   document.getElementById('root')!,

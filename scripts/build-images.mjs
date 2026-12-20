@@ -11,6 +11,14 @@ const out = join(root, 'public/img')
 // 600w: mobile LCP photos (~330 CSS px at DPR 1.75) otherwise pull the 800w file
 const WIDTHS = [400, 600, 800, 1200]
 
+/** Standard widths up to the source width, plus the source width itself when it is below the largest standard one
+ *  (a 562px cover gets 400w + 562w, not just 400w; a 1152px photo gets …800w + 1152w). */
+export function variantWidths(w) {
+  const widths = WIDTHS.filter((x) => x <= w)
+  if (w < WIDTHS[WIDTHS.length - 1] && !widths.includes(w)) widths.push(w)
+  return widths
+}
+
 const register = JSON.parse(readFileSync(join(root, 'plan/photo_register.json'), 'utf8'))
 const alt = JSON.parse(readFileSync(join(root, 'scripts/alt.ru.json'), 'utf8'))
 const site = JSON.parse(readFileSync(join(root, 'src/content/site.json'), 'utf8'))
@@ -33,8 +41,7 @@ const manifest = {}
 for (const it of items) {
   const src = join(assets, it.file)
   const { width: w, height: h } = await sharp(src).metadata()
-  const widths = WIDTHS.filter((x) => x <= w)
-  if (widths.length === 0) widths.push(w)
+  const widths = variantWidths(w)
   for (const width of widths) {
     const base = () => sharp(src).rotate().resize({ width, withoutEnlargement: true })
     await base().avif({ quality: 55 }).toFile(join(out, `${it.id}-${width}.avif`))

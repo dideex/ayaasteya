@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import Photo from '../../src/components/Photo'
 import Cover from '../../src/components/Cover'
 import { getWorks } from '../../src/content'
+import images from '../../src/content/images.json'
 
 const sizes = '(max-width:767px) 90vw, 675px'
 
@@ -60,5 +61,16 @@ describe('Cover', () => {
     const [w] = getWorks(['J01'])
     const img = render(<Cover work={w} />).container.querySelector('img')!
     expect(img.getAttribute('alt')).toContain('Автопортрет')
+  })
+})
+
+describe('images.json variants', () => {
+  const manifest = images as unknown as Record<string, { w: number; widths: number[] }>
+  it('largest variant is the source width when the source is narrower than 1200', () => {
+    for (const [slot, e] of Object.entries(manifest)) {
+      expect(e.widths.at(-1), slot).toBe(Math.min(e.w, 1200))
+      expect([...e.widths].sort((a, b) => a - b), slot).toEqual(e.widths)
+    }
+    expect(manifest.J01.widths).toEqual([400, 562])
   })
 })

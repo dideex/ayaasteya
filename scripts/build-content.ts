@@ -39,7 +39,7 @@ const modules: any[] = copy.availability.modules
 const activeModule = modules.find((m) => m.id === copy.availability.active_professional_module)
 if (!activeModule) fail('active availability module not found')
 
-const visibleSrcWorks: any[] = copy.works.filter((w: any) => w.card_visible_in_preview === true)
+const visibleSrcWorks: any[] = copy.works.filter((w: any) => w.card_visible_in_preview === true && w.locale === 'ru')
 const visibleIds = new Set<string>(visibleSrcWorks.map((w) => w.id))
 
 const buildActions = (actions: any[]): Action[] =>
