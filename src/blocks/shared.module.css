@@ -1,0 +1,109 @@
+/* Shared block primitives: 12 → 8 → 1 column grid inside 1280px. */
+.inner {
+  position: relative;
+  max-width: 1280px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: start;
+}
+@media (max-width: 1023px) {
+  .inner { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  /* components place items only inside min-width queries, so ≤767px is a single auto-flow column */
+  .inner { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+}
+
+/* Headings */
+.h1 {
+  font: 400 clamp(47px, 6.2vw, 92px)/1.02 var(--display-font);
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+.h2 {
+  font: 400 clamp(40px, 5.2vw, 76px)/1.05 var(--display-font);
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+.h3 {
+  font: 400 clamp(32px, 3.9vw, 56px)/1.08 var(--display-font);
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+/* mobile H2 40px (R06 mobile previews ≈40–44; spec 35–54), 35px at ≤359px.
+   ≤359px (320 QA width): long Russian words in H1/H2 may break anywhere rather than overflow;
+   no automatic hyphenation (art direction: hyphens only after manual review) */
+@media (max-width: 359px) {
+  .h1, .h2 { overflow-wrap: anywhere; hyphens: manual; }
+  .h2 { font-size: 35px; }
+}
+
+.subtitle {
+  font: italic 400 clamp(25px, 2.8vw, 40px)/1.15 var(--display-font);
+  margin-top: 0.6em;
+}
+
+/* Running text: Manrope, max reading width */
+.body {
+  max-width: var(--reading-width);
+  font-size: clamp(16.5px, 1.45vw, 21px);
+  line-height: 1.55;
+}
+.body p + p, .body p + ul, .body ul + p, .body p + ol, .body ol + p, .body blockquote + p { margin-top: 0.85em; }
+.body h3 {
+  margin-top: 1.4em;
+  font: 700 15px/1.4 var(--body-font);
+  letter-spacing: 0.02em;
+}
+.body h3 + p { margin-top: 0.5em; }
+.body blockquote {
+  font: italic 400 clamp(22px, 2vw, 28px)/1.3 var(--display-font);
+  margin-bottom: 1em;
+}
+
+/* Captions / status */
+.note {
+  margin-top: 20px;
+  max-width: var(--reading-width);
+  font: 400 14px/1.45 var(--body-font);
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 24px;
+}
+
+.rule {
+  height: 0;
+  border-top: 1px solid currentColor;
+  opacity: 0.55;
+}
+
+/* Photo frames: aspect-ratio box + cover-filled img */
+.frame { position: relative; overflow: hidden; }
+.fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.frame picture { height: 100%; }
+.framed {
+  border: 6px solid var(--paper);
+  background: var(--paper);
+}
+
+/* Card-block intro (CardCollection, ArticleCards, Catalog) */
+.intro { grid-column: 1 / -1; }
+.introBody { margin-top: 20px; }
+
+/* Rule under a split heading (PhotoSplit, ArtBlock); hidden on mobile */
+.splitRule { margin: 32px 0 24px; }
+@media (max-width: 767px) {
+  .splitRule { display: none; }
+}

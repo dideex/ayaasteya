@@ -1,0 +1,5 @@
+.rule { margin-bottom: 20px; }
+.subtitle { margin: 0.4em 0 16px; }
+@media (max-width: 767px) {
+  .rule { display: none; }
+}

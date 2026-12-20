@@ -6,3 +6,5 @@ dist/
 public/img/
 .superpowers/
 .DS_Store
+test-results/
+playwright-report/

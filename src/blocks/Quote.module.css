@@ -1,0 +1,7 @@
+.title, .col { grid-column: 1 / -1; }
+.rule { margin: 32px 0 24px; }
+.quote { font: italic 400 clamp(32px, 4.8vw, 72px)/1.1 var(--display-font); }
+.quote p + p { margin-top: 0.4em; }
+@media (min-width: 1024px) {
+  .col { grid-column: 2 / span 10; }
+}

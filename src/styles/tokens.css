@@ -1,0 +1,33 @@
+:root {
+  --ivory: #EDE8DB;
+  --paper: #FAF6EE;
+  --ink: #263843;
+  --burgundy: #642C37;
+  --sage: #D2D8CC;
+  --graphite: #292B2D;
+  --tobacco: #765744;
+  --deep-green: #283634;
+  --mist: #C3CDCA;
+  --copper: #B67B5A;
+  --pale: #EFD4BC;
+  --display-font: 'Cormorant Garamond', Georgia, serif;
+  --body-font: Manrope, system-ui, sans-serif;
+  --space-desktop: 80px;
+  --space-mobile: 23px;
+
+  /* page margin: 1440 → 80, 768 → 32, 390 → 23, 320 → 16 */
+  --margin: 80px;
+  --reading-width: 735px;
+}
+
+@media (max-width: 1023px) {
+  :root { --margin: 32px; }
+}
+
+@media (max-width: 767px) {
+  :root { --margin: 23px; }
+}
+
+@media (max-width: 359px) {
+  :root { --margin: 16px; }
+}

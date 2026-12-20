@@ -1,0 +1,22 @@
+@media (min-width: 768px) {
+  .grid { grid-template-rows: auto auto; row-gap: 56px; }
+  .media { display: contents; }
+  .title { grid-column: 1 / span 6; grid-row: 1; }
+  .large { grid-column: 9 / span 4; grid-row: 1 / span 2; }
+  .small { grid-column: 1 / span 3; grid-row: 2; }
+  .text { grid-column: 4 / span 4; grid-row: 2; }
+  .text blockquote { font-size: clamp(22px, 2vw, 28px); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .title { grid-column: 1 / span 5; }
+  .large { grid-column: 6 / span 3; }
+  .small { grid-column: 1 / span 3; }
+  .text { grid-column: 4 / span 5; }
+}
+@media (max-width: 767px) {
+  .title { order: 1; }
+  .media { order: 2; position: relative; padding-bottom: 12%; }
+  .text { order: 3; }
+  .large { width: 80%; margin-left: auto; }
+  .small { position: absolute; left: 0; bottom: 0; width: 42%; }
+}

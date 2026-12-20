@@ -1,0 +1,6 @@
+.body { margin-top: 28px; }
+@media (max-width: 767px) {
+  .body { margin-top: 0; }
+  /* C01 mobile preview: horizontal sea photo comes after the text (overrides Split's photo-first order) */
+  .media { order: 4; }
+}

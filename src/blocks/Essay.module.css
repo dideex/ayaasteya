@@ -1,0 +1,25 @@
+.rule { grid-column: 1 / -1; margin-bottom: 28px; }
+.title { grid-column: 1 / -1; }
+/* heading shares the row with the text column: a calmer size keeps long Russian words whole */
+.title { font-size: clamp(40px, 4.2vw, 60px); }
+@media (max-width: 359px) { .title { font-size: 35px; } }
+.text { grid-column: 1 / -1; }
+
+@media (min-width: 1024px) {
+  .title { grid-column: 1 / span 5; }
+  .text { grid-column: 6 / span 7; }
+}
+@media (max-width: 1023px) {
+  .text { margin-top: 28px; }
+}
+@media (max-width: 767px) {
+  /* mobile: heading, then rule, then text */
+  .title { order: 1; }
+  .rule { order: 2; margin: 0; }
+  .text { order: 3; margin-top: 0; }
+}
+
+/* kind quote: first paragraph as italic display lead */
+.lead .text p:first-child {
+  font: italic 400 clamp(26px, 2.6vw, 38px)/1.2 var(--display-font);
+}

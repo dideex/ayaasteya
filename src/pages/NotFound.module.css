@@ -1,0 +1,5 @@
+.notFound { padding: clamp(64px, 8vw, 120px) var(--margin); background: var(--ivory); color: var(--graphite); }
+.inner { max-width: 735px; }
+.h1 { margin: 0 0 24px; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.1; }
+.body { margin: 0 0 32px; font-size: 1.125rem; line-height: 1.6; }
+.actions { display: flex; flex-wrap: wrap; gap: 16px 32px; }

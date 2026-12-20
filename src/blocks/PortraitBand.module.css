@@ -1,0 +1,6 @@
+.title { font-size: clamp(56px, 7.6vw, 110px); line-height: 1.02; }
+.rule { margin: 32px 0 28px; }
+@media (max-width: 767px) {
+  .rule { display: none; }
+  .media { margin-left: 12%; }
+}

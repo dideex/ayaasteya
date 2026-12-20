@@ -1,0 +1,16 @@
+.section { padding: clamp(56px, 6vw, 88px) var(--margin); background: var(--bg); color: var(--fg); }
+.section[data-tone='ivory'] { --bg: var(--ivory); --fg: var(--graphite); }
+.section[data-tone='paper'] { --bg: var(--paper); --fg: var(--graphite); }
+.section[data-tone='ink'] { --bg: var(--ink); --fg: var(--paper); }
+.section[data-tone='burgundy'] { --bg: var(--burgundy); --fg: var(--paper); }
+.section[data-tone='sage'] { --bg: var(--sage); --fg: var(--graphite); }
+.section[data-tone='graphite'] { --bg: var(--graphite); --fg: var(--paper); }
+.section[data-tone='tobacco'] { --bg: var(--tobacco); --fg: var(--graphite); }
+.section[data-tone='deep-green'] { --bg: var(--deep-green); --fg: var(--paper); }
+.section[data-tone='mist'] { --bg: var(--mist); --fg: var(--graphite); }
+.section[data-tone='copper'] { --bg: var(--copper); --fg: var(--graphite); }
+.section[data-tone='pale'] { --bg: var(--pale); --fg: var(--graphite); }
+
+/* secondary text: TOBACCO only on IVORY/PAPER (≥4.5:1); elsewhere the main text colour */
+.section { --muted: var(--fg); --accent: var(--fg); }
+.section[data-tone='ivory'], .section[data-tone='paper'] { --muted: var(--tobacco); --accent: var(--burgundy); }

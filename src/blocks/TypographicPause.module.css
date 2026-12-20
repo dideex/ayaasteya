@@ -1,0 +1,10 @@
+.title, .rule, .phrase { grid-column: 1 / -1; }
+.title { font-size: clamp(35px, 3.6vw, 52px); }
+.rule { margin: 28px 0 32px; }
+.quote {
+  font: italic 400 clamp(36px, 5.6vw, 80px)/1.1 var(--display-font);
+  color: var(--accent);
+}
+@media (min-width: 1024px) {
+  .phrase { grid-column: 3 / span 9; }
+}
