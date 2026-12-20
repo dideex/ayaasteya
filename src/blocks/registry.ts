@@ -54,11 +54,10 @@ export function UnknownBlock({ block }: { block: Block }) {
 }
 
 /**
- * Composition first; `portrait` splits by kind (gallery → Gallery, else PortraitDiptych);
- * an essay carrying the availability status (C04) renders as a StatusBand.
+ * Composition first; `portrait` splits by kind (gallery → Gallery, else PortraitDiptych).
+ * C04 (essay + availability) stays an Essay: ruling R6, the preview shows a split essay.
  */
 export function resolveBlock(block: Block): BlockComponent {
   if (block.composition === 'portrait') return block.kind === 'gallery' ? Gallery : PortraitDiptych
-  if (block.composition === 'essay' && block.kind === 'status') return StatusBand
   return (BY_COMPOSITION as Record<string, BlockComponent | undefined>)[block.composition] ?? UnknownBlock
 }

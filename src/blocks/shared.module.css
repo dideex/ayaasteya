@@ -90,3 +90,13 @@
   border: 6px solid var(--paper);
   background: var(--paper);
 }
+
+/* Card-block intro (CardCollection, ArticleCards, Catalog) */
+.intro { grid-column: 1 / -1; }
+.introBody { margin-top: 20px; }
+
+/* Rule under a split heading (PhotoSplit, ArtBlock); hidden on mobile */
+.splitRule { margin: 32px 0 24px; }
+@media (max-width: 767px) {
+  .splitRule { display: none; }
+}

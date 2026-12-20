@@ -1,4 +1,0 @@
-.rule { margin: 32px 0 24px; }
-@media (max-width: 767px) {
-  .rule { display: none; }
-}

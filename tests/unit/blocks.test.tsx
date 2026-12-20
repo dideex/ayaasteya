@@ -42,6 +42,11 @@ describe('registry', () => {
     expect(section).toHaveAttribute('aria-labelledby', `${b.id}-h`)
     const h = container.querySelector(`#${b.id}-h`)
     expect(h?.tagName).toBe(b.heading)
+    container.querySelectorAll('img').forEach((img) => expect(img.getAttribute('alt')?.trim()).toBeTruthy())
+    container.querySelectorAll('a').forEach((a) => {
+      expect(['Читать', 'Скачать издание', 'Слушать']).not.toContain(a.textContent?.replace('↗', '').trim())
+      expect(a.getAttribute('href') ?? '').not.toMatch(/^(https?:|mailto:|tel:)/)
+    })
   })
 
   it('portrait: gallery → Gallery, other kinds → PortraitDiptych', () => {
@@ -50,9 +55,15 @@ describe('registry', () => {
     expect(resolveBlock(byId('M01'))).toBe(PortraitDiptych)
   })
 
-  it('C04 (essay + availability) → StatusBand; other essays → Essay', () => {
-    expect(resolveBlock(byId('C04'))).toBe(StatusBand)
+  it('C04 renders as a split essay with availability text and CTA (R6: preview wins)', () => {
+    expect(resolveBlock(byId('C04'))).toBe(Essay)
     expect(resolveBlock(byId('C02'))).toBe(Essay)
+    const { section } = renderBlock('C04')
+    expect(section).toHaveTextContent('Запись на индивидуальные консультации пока не открыта.')
+    expect(within(section).getByRole('link', { name: /Актуальный статус практики/ })).toHaveAttribute('href', '/meeting')
+  })
+  it('status composition → StatusBand', () => {
+    expect(resolveBlock(byId('H04S'))).toBe(StatusBand)
   })
 
   it('wall → HeroWall', () => {
@@ -162,6 +173,7 @@ describe('Principles', () => {
   it('F03: ul with 8 items, bold lead', () => {
     const { section } = renderBlock('F03')
     const ul = section.querySelector('ul')!
+    expect(ul).toHaveAttribute('role', 'list')
     expect(ul.querySelectorAll(':scope > li')).toHaveLength(8)
     expect(ul.querySelector('li strong')).toHaveTextContent('Свобода.')
   })
@@ -172,6 +184,7 @@ describe('Principles', () => {
   it('P10: ol with 11 items and trailing note', () => {
     const { section } = renderBlock('P10')
     expect(section.querySelectorAll('ol > li')).toHaveLength(11)
+    expect(section.querySelector('ol')).toHaveAttribute('role', 'list')
     expect(section).toHaveTextContent('Это темы моих профессиональных интересов, а не перечень доступных услуг.')
   })
 })
@@ -191,14 +204,17 @@ describe('Essay & splits', () => {
     const firstFullWords = b.body.split(/\s+/).slice(0, 3).join(' ')
     expect(section.textContent).toContain(firstFullWords)
   })
-  it('M02 comparison: three columns', () => {
+  it('M02 comparison: stacked paragraphs in the split (R6: preview wins)', () => {
     const { section } = renderBlock('M02')
-    expect(section.querySelectorAll('[data-compare] > *')).toHaveLength(3)
+    expect(section.querySelector('[data-compare]')).toBeNull()
+    expect(section.querySelectorAll('p')).toHaveLength(4)
+    expect(section.querySelector('p strong')).toHaveTextContent('Психолог')
   })
   it('photo split DOM order: heading → text → photo', () => {
     const { section } = renderBlock('H04')
     const h = section.querySelector('h2')!
-    const p = section.querySelector('p')!
+    const p = section.querySelector('[data-body] p')!
+    expect(p).toHaveTextContent('Сколько возможностей открывается человеку')
     const img = section.querySelector('img')!
     expect(h.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(p.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
@@ -206,6 +222,23 @@ describe('Essay & splits', () => {
   it('P05 shows subtitle', () => {
     const { section } = renderBlock('P05')
     expect(section).toHaveTextContent('Авторская концепция Noble Fox')
+  })
+})
+
+describe('WorkCard type label', () => {
+  it('uses work.type verbatim', () => {
+    const { section } = renderBlock('L05')
+    const labels = [...section.querySelectorAll('article')].map((a) => a.querySelector('p')?.textContent)
+    expect(labels).toEqual(site.works.map((w) => w.type))
+  })
+})
+
+describe('Montage plate', () => {
+  it('H06 heading sits on its own plate element, not on the photo', () => {
+    const { section } = renderBlock('H06')
+    const h2 = section.querySelector('h2')!
+    expect(h2.closest('[data-plate]')).not.toBeNull()
+    expect(h2.closest('[data-plate]')?.querySelector('img')).toBeNull()
   })
 })
 

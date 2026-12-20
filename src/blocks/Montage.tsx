@@ -2,13 +2,16 @@ import Section from '../components/Section'
 import { Actions, Body, Frame, Heading, Inner, type BlockProps } from './parts'
 import s from './Montage.module.css'
 
-/** H06 — cinematic montage: large photo bleeding left, framed square overlay, heading field, four H3 arts. */
+/** H06 — cinematic montage: large photo bleeding left, framed square overlay, heading plate, four H3 arts. */
 export default function Montage({ block }: BlockProps) {
   const [main, square] = block.photos
   return (
     <Section block={block} className={s.montage}>
       <Inner className={s.grid}>
-        <Heading block={block} className={s.title} />
+        {/* heading on its own opaque field that overlaps the photo's right edge; no text on the photo itself */}
+        <div className={s.plate} data-plate="">
+          <Heading block={block} />
+        </div>
         <div className={s.text}>
           <Body block={block} />
           <Actions block={block} />

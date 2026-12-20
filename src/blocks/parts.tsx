@@ -34,7 +34,7 @@ export function Subtitle({ block, className }: { block: Block; className?: strin
 export function Body({ block, className }: { block: Block; className?: string }) {
   const { actions } = site.microcopy
   return (
-    <div className={cx(s.body, className)}>
+    <div className={cx(s.body, className)} data-body="">
       {block.mobileBody ? (
         <ExpandableText
           full={block.body}
@@ -78,6 +78,17 @@ export function Frame({ slot, sizes, className, priority, ratio, framed }: {
   return (
     <div className={cx(s.frame, framed && s.framed, className)} style={style}>
       <Photo slot={slot} sizes={sizes} priority={priority} className={s.fill} />
+    </div>
+  )
+}
+
+/** Section intro used by card blocks: heading, text, optional CTAs. */
+export function Intro({ block }: { block: Block }) {
+  return (
+    <div className={s.intro}>
+      <Heading block={block} />
+      <Body block={block} className={s.introBody} />
+      <Actions block={block} />
     </div>
   )
 }

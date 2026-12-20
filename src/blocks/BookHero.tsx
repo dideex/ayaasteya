@@ -5,6 +5,7 @@ import { Actions, Body, Frame, Heading, type BlockProps } from './parts'
 import Split from './Split'
 import s from './BookHero.module.css'
 
+// From the plan (L01: «три обложки J01–J03 веером») and the R06 library preview.
 const FAN = ['J01', 'J02', 'J03']
 
 /** L01 — book spread: H1 and text on the left; bookshelf photo with three real covers fanned over it. */

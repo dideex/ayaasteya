@@ -3,7 +3,7 @@ import { Actions, Body, Frame, Heading, Rule, Subtitle, type BlockProps } from '
 import Split from './Split'
 import s from './PortraitDiptych.module.css'
 
-// Media side per R06 previews: /philosophy and /studio open with the photo on the left.
+// From the R06 previews (no data field): /philosophy and /studio open with the photo on the left.
 const PHOTO_LEFT = new Set(['F01', 'T01'])
 
 /** Page-opening portrait diptych: rule + H1, subtitle, text; large photo with a small framed overlay. */

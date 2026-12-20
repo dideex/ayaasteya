@@ -1,7 +1,7 @@
 import Section from '../components/Section'
 import { Actions, Body, Frame, Heading, Rule, type BlockProps } from './parts'
 import Split from './Split'
-import s from './ArtBlock.module.css'
+import shared from './shared.module.css'
 
 /** T07 — mandala block: heading, rule, text and two CTAs; artwork photo on the right. */
 export default function ArtBlock({ block }: BlockProps) {
@@ -11,7 +11,7 @@ export default function ArtBlock({ block }: BlockProps) {
       <Split
         side="right"
         narrow
-        head={<><Heading block={block} /><Rule className={s.rule} /></>}
+        head={<><Heading block={block} /><Rule className={shared.splitRule} /></>}
         text={<><Body block={block} /><Actions block={block} /></>}
         media={photo && <Frame slot={photo}
           sizes="(max-width: 767px) calc(100vw - 46px), (max-width: 1023px) 45vw, 400px" />}

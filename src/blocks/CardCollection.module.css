@@ -1,5 +1,4 @@
-.intro, .grid { grid-column: 1 / -1; }
-.body { margin-top: 24px; }
+.grid { grid-column: 1 / -1; }
 .grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

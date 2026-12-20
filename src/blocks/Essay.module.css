@@ -22,20 +22,3 @@
 .lead .text p:first-child {
   font: italic 400 clamp(26px, 2.6vw, 38px)/1.2 var(--display-font);
 }
-
-/* kind comparison: three columns under the heading */
-@media (min-width: 1024px) {
-  .comparison .text { grid-column: 1 / -1; margin-top: 40px; }
-}
-.compare {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  font-size: clamp(16.5px, 1.4vw, 19px);
-  line-height: 1.55;
-}
-.column { padding-top: 14px; border-top: 1px solid currentColor; }
-.rest { margin-top: 32px; max-width: var(--reading-width); font-size: clamp(16.5px, 1.45vw, 21px); }
-@media (max-width: 1023px) {
-  .compare { grid-template-columns: minmax(0, 1fr); }
-}

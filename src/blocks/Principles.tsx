@@ -33,7 +33,7 @@ export default function Principles({ block }: BlockProps) {
       <Inner>
         <Heading block={block} className={s.title} />
         <div className={s.col}>
-          <List className={ordered ? `${s.list} ${s.ordered}` : s.list}>
+          <List role="list" className={ordered ? `${s.list} ${s.ordered}` : s.list}>
             {items.map((it, i) => <li key={i} className={s.item}><Markdown source={it} inline /></li>)}
           </List>
           {rest.length > 0 && (
