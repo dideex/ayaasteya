@@ -1,0 +1,32 @@
+.montage { overflow: hidden; }
+.media { position: relative; }
+.main { width: 100%; }
+.square {
+  position: absolute;
+  width: 46%;
+  right: -12%;
+  bottom: 10%;
+}
+@media (min-width: 768px) {
+  .grid { grid-template-rows: auto 1fr; }
+  .title { grid-column: 6 / span 7; grid-row: 1; padding-bottom: 56px; }
+  .text { grid-column: 8 / span 5; grid-row: 2; }
+  /* main photo bleeds to the viewport's left edge */
+  .media { grid-column: 1 / span 5; grid-row: 1 / span 2; margin-left: calc(-1 * var(--margin)); }
+}
+@media (min-width: 1440px) {
+  .media { margin-left: calc((1280px - 100vw) / 2); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .title { grid-column: 5 / span 4; }
+  .text { grid-column: 5 / span 4; }
+  .media { grid-column: 1 / span 4; }
+  .square { right: -8%; }
+}
+@media (max-width: 767px) {
+  .title { order: 1; }
+  .media { order: 2; margin-bottom: 24px; }
+  .text { order: 3; }
+  .main { width: 72%; }
+  .square { right: 0; bottom: -8%; width: 40%; }
+}

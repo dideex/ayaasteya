@@ -1,5 +1,4 @@
-.section { padding: 80px var(--margin); background: var(--bg); color: var(--fg); }
-@media (max-width: 767px) { .section { padding-block: 56px; } }
+.section { padding: clamp(64px, 8vw, 120px) var(--margin); background: var(--bg); color: var(--fg); }
 .section[data-tone='ivory'] { --bg: var(--ivory); --fg: var(--graphite); }
 .section[data-tone='paper'] { --bg: var(--paper); --fg: var(--graphite); }
 .section[data-tone='ink'] { --bg: var(--ink); --fg: var(--paper); }
@@ -11,3 +10,7 @@
 .section[data-tone='mist'] { --bg: var(--mist); --fg: var(--graphite); }
 .section[data-tone='copper'] { --bg: var(--copper); --fg: var(--graphite); }
 .section[data-tone='pale'] { --bg: var(--pale); --fg: var(--graphite); }
+
+/* secondary text: TOBACCO only on IVORY/PAPER (≥4.5:1); elsewhere the main text colour */
+.section { --muted: var(--fg); --accent: var(--fg); }
+.section[data-tone='ivory'], .section[data-tone='paper'] { --muted: var(--tobacco); --accent: var(--burgundy); }
