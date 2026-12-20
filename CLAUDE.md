@@ -6,7 +6,8 @@ Static React frontend for the author site **«Ая Астея · Noble Fox»** (
 Source of truth for design and copy: the closed handover package in [plan/](plan/) (R06, KP-10, 19.12.2026).
 
 ## Hard rules (from the handover, non-negotiable)
-- **Confidential.** Do not publish, push to a public repo, deploy publicly or upload `plan/`, its assets or the build anywhere. Closed preview only.
+- **Confidential sources.** Never commit, push or upload `plan/` (raw JSON, originals, previews, svg, fonts). The repo stays private.
+- **Deploy.** The owner allowed (20.12.2026) a public preview of the *build* on GitHub Pages (`dideex.github.io/ayaasteya/`, `npm run deploy:pages`). The handover's "no publication/indexing" applies to the domain ayaasteya.com: do not attach that domain or a CNAME, and keep noindex.
 - `<meta name="robots" content="noindex,nofollow">` on every page; no canonical tag (`canonical_emit_enabled: false`); no sitemap; `robots.txt` → `Disallow: /`.
 - **Disabled features stay disabled:** booking, payment, forms, data collection, registration, newsletter, email links, external/social links (`social_links` is empty), Privacy and NOBLE FOXX footer links (render as plain text / `aria-disabled`, no `href`).
 - Never invent contacts, URLs, credentials, qualifications, diploma/practice claims, clients or results. Missing data → microcopy state (`microcopy.states.no_contact`, `closed_booking`, …).
@@ -44,6 +45,7 @@ Composition kinds (from `block_layout.json`): `hero`, `portrait`, `essay`, `phot
 - Targets: LCP ≤2.5s, INP ≤200ms, CLS ≤0.1.
 
 ## Commands
+- `npm run deploy:pages` — build with `BASE_PATH=/ayaasteya/` and force-push `dist/` to the `gh-pages` branch (needs `plan/` locally)
 - `npm run dev` — Vite dev server · `npm run preview` — vite preview · `npm run serve:dist` — static server for `dist/` on 127.0.0.1:4173 (correct deep links + 404)
 - `npm run build` — `tsc --noEmit` → `content` → `images` → client + SSR build → `scripts/prerender.mjs`; then `postbuild` runs the leak guard `scripts/check-dist.mjs`
 - `npm test` — vitest unit · `npm run test:e2e` — Playwright (builds, serves `dist/`; `E2E_SKIP_BUILD=1`, `E2E_WEBKIT=1`) · `npm run lint`

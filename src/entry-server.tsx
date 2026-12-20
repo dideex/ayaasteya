@@ -3,6 +3,7 @@ import { StaticRouter } from 'react-router'
 import App from './App'
 import { SeoProvider, type SeoCollector } from './components/Seo'
 import { routes } from './routes'
+import { BASENAME } from './lib/base'
 
 /** Concrete paths to prerender; '/__404' hits the '*' route. */
 export const prerenderPaths: string[] = [
@@ -21,7 +22,7 @@ export function render(url: string): RenderResult {
   const collector: SeoCollector = {}
   const html = renderToString(
     <SeoProvider collector={collector}>
-      <StaticRouter location={url}>
+      <StaticRouter basename={BASENAME || undefined} location={BASENAME + url}>
         <App />
       </StaticRouter>
     </SeoProvider>,

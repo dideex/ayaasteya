@@ -1,4 +1,5 @@
 import images from '../content/images.json'
+import { asset } from '../lib/base'
 
 type Entry = { w: number; h: number; focal: [number, number]; widths: number[]; alt: string }
 const manifest = images as unknown as Record<string, Entry>
@@ -12,7 +13,7 @@ interface PhotoProps {
 }
 
 const srcSet = (slot: string, widths: number[], ext: string) =>
-  widths.map((w) => `/img/${slot}-${w}.${ext} ${w}w`).join(', ')
+  widths.map((w) => `${asset(`img/${slot}-${w}.${ext}`)} ${w}w`).join(', ')
 
 export default function Photo({ slot, sizes, priority = false, className, alt }: PhotoProps) {
   const e = manifest[slot]
@@ -25,7 +26,7 @@ export default function Photo({ slot, sizes, priority = false, className, alt }:
       <source type="image/webp" srcSet={srcSet(slot, e.widths, 'webp')} sizes={sizes} />
       <img
         className={className}
-        src={`/img/${slot}-${largest}.jpg`}
+        src={asset(`img/${slot}-${largest}.jpg`)}
         srcSet={srcSet(slot, e.widths, 'jpg')}
         sizes={sizes}
         width={e.w}
