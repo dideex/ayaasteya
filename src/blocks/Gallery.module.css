@@ -5,6 +5,10 @@
   .media { grid-template-columns: 1fr 0.84fr; align-items: end; }
   .text { grid-column: 1 / span 8; }
 }
+/* ≤767px: R06 mobile shows a portrait diptych — 3:4 photo (~72%) with a smaller 3:4 overlay at the right.
+   Ratios override the desktop ones set inline by Frame. */
 @media (max-width: 767px) {
-  .second { width: 78%; margin-left: auto; }
+  .media { position: relative; display: block; padding-bottom: 8%; }
+  .first { width: 72%; aspect-ratio: 3 / 4 !important; }
+  .second { position: absolute; right: 0; bottom: 0; width: 36%; aspect-ratio: 3 / 4 !important; border: 6px solid var(--paper); background: var(--paper); }
 }

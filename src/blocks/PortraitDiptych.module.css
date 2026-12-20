@@ -6,6 +6,7 @@
 .media { position: relative; padding-bottom: 4%; }
 .main { width: 85%; }
 .small { position: absolute; right: 0; bottom: 0; width: 38%; }
+.contain img { object-fit: contain; }
 
 @media (max-width: 767px) {
   .rule { display: none; }

@@ -18,11 +18,30 @@
   .narrow.left .head, .narrow.left .text { grid-column: 6 / span 7; }
 }
 
+@media (min-width: 1024px) {
+  .wide.right .head, .wide.right .text { grid-column: 1 / span 7; padding-right: 24px; }
+  .wide.right .media { grid-column: 8 / span 5; }
+  .wide.left .media { grid-column: 1 / span 5; }
+  .wide.left .head, .wide.left .text { grid-column: 6 / span 7; padding-left: 40px; }
+}
+
 @media (min-width: 768px) and (max-width: 1023px) {
   .right .head, .right .text { grid-column: 1 / span 4; }
   .right .media { grid-column: 5 / span 4; }
   .left .media { grid-column: 1 / span 4; }
   .left .head, .left .text { grid-column: 5 / span 4; }
+}
+
+/* 768–1023px, wide photo splits: 4+4 columns squeeze long essays (A02), so — per R06 §5 — switch to a
+   vertical composition: heading, photo (5/8 at its side), text in one readable column */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wide { grid-template-rows: none; }
+  .wide.right .head, .wide.right .text, .wide.left .head, .wide.left .text { grid-column: 1 / -1; grid-row: auto; }
+  .wide.left .media { grid-column: 1 / span 5; grid-row: auto; }
+  .wide.right .media { grid-column: 4 / span 5; grid-row: auto; }
+  .wide .head { order: 1; }
+  .wide .media { order: 2; margin: 32px 0; }
+  .wide .text { order: 3; }
 }
 
 /* ≤767px: heading, then photo, then text — DOM order stays heading → text → photo */

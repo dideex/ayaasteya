@@ -36,6 +36,7 @@
   .plate { order: 1; }
   .media { order: 2; margin-bottom: 24px; }
   .text { order: 3; }
-  .main { width: 72%; }
+  /* overrides the desktop ratio set inline by Frame */
+  .main { width: 72%; aspect-ratio: 3 / 4 !important; }
   .square { right: 0; bottom: -8%; width: 40%; }
 }

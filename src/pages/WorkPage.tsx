@@ -25,7 +25,7 @@ export default function WorkPage({ slug }: { slug: string }) {
             <li aria-current="page">{typograph(work.title)}</li>
           </ol>
         </nav>
-        <header className={s.header}>
+        <header className={work.cover ? s.header : `${s.header} ${s.noCover}`}>
           {work.cover && <div className={s.cover}><Cover work={work} sizes="(min-width: 768px) 360px, 80vw" /></div>}
           <div className={s.head}>
             <h1 className={s.h1}>{typograph(work.title)}</h1>

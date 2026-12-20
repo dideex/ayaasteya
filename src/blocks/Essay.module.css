@@ -1,7 +1,8 @@
 .rule { grid-column: 1 / -1; margin-bottom: 28px; }
 .title { grid-column: 1 / -1; }
 /* heading shares the row with the text column: a calmer size keeps long Russian words whole */
-.title { font-size: clamp(35px, 4.2vw, 60px); }
+.title { font-size: clamp(40px, 4.2vw, 60px); }
+@media (max-width: 359px) { .title { font-size: 35px; } }
 .text { grid-column: 1 / -1; }
 
 @media (min-width: 1024px) {

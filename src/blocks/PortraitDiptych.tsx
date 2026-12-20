@@ -1,4 +1,5 @@
 import Section from '../components/Section'
+import images from '../content/images.json'
 import { Actions, Body, Frame, Heading, Rule, Subtitle, type BlockProps } from './parts'
 import Split from './Split'
 import s from './PortraitDiptych.module.css'
@@ -9,6 +10,9 @@ const PHOTO_LEFT = new Set(['F01', 'T01'])
 /** Page-opening portrait diptych: rule + H1, subtitle, text; large photo with a small framed overlay. */
 export default function PortraitDiptych({ block }: BlockProps) {
   const [main, small] = block.photos
+  // a landscape artwork in the small 3:4 card is shown whole on the paper mount (R06 /studio T01), not cropped
+  const dims = small ? (images as Record<string, { w: number; h: number }>)[small] : undefined
+  const smallContain = !!dims && dims.w > dims.h
   const left = PHOTO_LEFT.has(block.id)
   return (
     <Section block={block}>
@@ -19,9 +23,9 @@ export default function PortraitDiptych({ block }: BlockProps) {
         mediaClassName={s.media}
         textClassName={s.text}
         media={<>
-          {main && <Frame slot={main} className={s.main}
+          {main && <Frame slot={main} ratio="3 / 4" className={s.main}
             sizes="(max-width: 767px) 72vw, (max-width: 1023px) 45vw, 600px" />}
-          {small && <Frame slot={small} framed className={s.small}
+          {small && <Frame slot={small} ratio="3 / 4" framed className={smallContain ? `${s.small} ${s.contain}` : s.small}
             sizes="(max-width: 767px) 40vw, (max-width: 1023px) 20vw, 240px" />}
         </>}
       />

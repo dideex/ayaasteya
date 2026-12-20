@@ -23,7 +23,7 @@
   overflow-wrap: break-word;
 }
 .h2 {
-  font: 400 clamp(35px, 5.2vw, 76px)/1.05 var(--display-font);
+  font: 400 clamp(40px, 5.2vw, 76px)/1.05 var(--display-font);
   letter-spacing: -0.015em;
   overflow-wrap: break-word;
 }
@@ -31,6 +31,13 @@
   font: 400 clamp(32px, 3.9vw, 56px)/1.08 var(--display-font);
   letter-spacing: -0.01em;
   overflow-wrap: break-word;
+}
+/* mobile H2 40px (R06 mobile previews ≈40–44; spec 35–54), 35px at ≤359px.
+   ≤359px (320 QA width): long Russian words in H1/H2 may break anywhere rather than overflow;
+   no automatic hyphenation (art direction: hyphens only after manual review) */
+@media (max-width: 359px) {
+  .h1, .h2 { overflow-wrap: anywhere; hyphens: manual; }
+  .h2 { font-size: 35px; }
 }
 
 .subtitle {

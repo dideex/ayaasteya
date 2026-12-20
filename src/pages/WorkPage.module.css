@@ -22,6 +22,9 @@
 @media (min-width: 768px) {
   .header { grid-template-columns: 360px minmax(0, 1fr); gap: 48px; }
   .cover { width: 100%; }
+  /* articles without a cover: the title takes the full row instead of the 360px cover column */
+  .noCover { grid-template-columns: minmax(0, 1fr); }
+  .noCover .head { max-width: 980px; }
 }
 @media (max-width: 1023px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .grid { grid-template-columns: minmax(0, 1fr); } }

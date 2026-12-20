@@ -1,4 +1,4 @@
-.section { padding: clamp(64px, 8vw, 120px) var(--margin); background: var(--bg); color: var(--fg); }
+.section { padding: clamp(56px, 6vw, 88px) var(--margin); background: var(--bg); color: var(--fg); }
 .section[data-tone='ivory'] { --bg: var(--ivory); --fg: var(--graphite); }
 .section[data-tone='paper'] { --bg: var(--paper); --fg: var(--graphite); }
 .section[data-tone='ink'] { --bg: var(--ink); --fg: var(--paper); }

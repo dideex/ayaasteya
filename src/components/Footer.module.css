@@ -1,4 +1,4 @@
-.footer { background: var(--deep-green); color: var(--paper); padding: 48px var(--margin) 40px; }
+.footer { background: var(--ink); color: var(--paper); padding: 48px var(--margin) 40px; }
 .top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
 .signature { font: 400 32px/1.1 var(--display-font); }
 .line { margin-top: 8px; font: 400 16px/1.5 var(--body-font); }
