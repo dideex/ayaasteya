@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint .",
-    "content": "echo 'content pipeline: added in a later task'",
+    "content": "tsx scripts/build-content.ts",
     "images": "echo 'image pipeline: added in a later task'",
     "fonts": "node scripts/build-fonts.mjs"
   },
@@ -25,6 +25,7 @@
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
